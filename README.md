@@ -2,6 +2,13 @@
 
 A Chrome extension that makes claude.ai comfortable to read in Persian. "Rast" (راست) means both "right" and "correct".
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="store/preview/dark.png" />
+  <img src="store/preview/light.png" alt="A Persian chat with Rast: the text, list and table read right to left, while the English quote and the code stay left to right" />
+</picture>
+
+<img src="store/settings-1280x800.png" alt="Rast settings: the Reading, Code and Instructions tabs" />
+
 ## Download
 
 [**Download the latest build**](https://github.com/rayanparsa/claude-web-chrome-extension/releases/download/latest-main/rast-for-claude.zip), made automatically from `main`.
