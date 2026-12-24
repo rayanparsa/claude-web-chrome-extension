@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Rast settings</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="w-90 bg-surface text-[13px] leading-[1.45] text-ink">
+    <header class="flex items-center gap-2.5 px-4 pt-3.5 pb-2.5">
+      <img src="/icon/48.png" alt="" class="size-7" />
+      <h1 class="flex-1 text-base font-bold">Rast</h1>
+      <input type="checkbox" role="switch" class="switch" data-key="enabled" aria-label="Enabled" />
+    </header>
+
+    <div role="tablist" aria-label="Settings" class="mx-4 flex gap-1 rounded-[9px] bg-panel p-[3px]">
+      <button role="tab" id="tab-read" aria-controls="read" aria-selected="true" class="flex-1 cursor-pointer rounded-[7px] p-1.5 text-dim aria-selected:bg-surface aria-selected:font-semibold aria-selected:text-ink">Reading</button>
+      <button role="tab" id="tab-code" aria-controls="code" aria-selected="false" tabindex="-1" class="flex-1 cursor-pointer rounded-[7px] p-1.5 text-dim aria-selected:bg-surface aria-selected:font-semibold aria-selected:text-ink">Code</button>
+      <button role="tab" id="tab-claude" aria-controls="claude" aria-selected="false" tabindex="-1" class="flex-1 cursor-pointer rounded-[7px] p-1.5 text-dim aria-selected:bg-surface aria-selected:font-semibold aria-selected:text-ink">Instructions</button>
+    </div>
+
+    <main class="h-[432px] overflow-y-auto px-4 py-3.5">
+      <section role="tabpanel" id="read" aria-labelledby="tab-read">
+        <p id="preview" dir="rtl" lang="fa" class="mb-3 rounded-[10px] bg-panel px-3.5 py-3">ابزار Docker برنامه را همراه با همه‌ی وابستگی‌هایش اجرا می‌کند.</p>
+        <div class="row"><label for="textFont">Persian font</label>
+          <div class="relative w-[178px]"><input type="text" id="textFont" class="field w-full pr-7 text-ellipsis" data-key="textFont" placeholder="Claude default" spellcheck="false" autocomplete="off" /></div></div>
+        <p class="status" id="textFont-status" role="status"></p>
+        <label class="row"><span>Use it for English too</span><input type="checkbox" role="switch" class="switch" data-key="fontForLatin" /></label>
+        <label class="row"><span>Direction</span>
+          <select class="field" data-key="direction">
+            <option value="auto">Smart, per block</option>
+            <option value="rtl">Always right to left</option>
+            <option value="off">Leave as is</option>
+          </select></label>
+        <label class="row"><span>Persian digits</span><input type="checkbox" role="switch" class="switch" data-key="persianDigits" /></label>
+        <hr class="my-2.5 border-line" />
+        <label class="range"><span>Text size</span><output></output><input type="range" step="1" data-key="fontSize" data-unit="px" /></label>
+        <label class="range"><span>Line height</span><output></output><input type="range" step="0.05" data-key="lineHeight" /></label>
+        <label class="range"><span>Paragraph spacing</span><output></output><input type="range" step="1" data-key="blockGap" data-unit="px" /></label>
+        <label class="range"><span>Chat width</span><output></output><input type="range" step="20" data-key="chatWidth" data-unit="px" /></label>
+        <hr class="my-2.5 border-line" />
+        <label class="row"><span>Refined tables and quotes</span><input type="checkbox" role="switch" class="switch" data-key="polish" /></label>
+        <label class="row"><span>Focus mode <kbd id="focus-key" class="ml-1 font-sans text-[11px] text-dim"></kbd></span><input type="checkbox" role="switch" class="switch" data-key="focusMode" /></label>
+      </section>
+
+      <section role="tabpanel" id="code" aria-labelledby="tab-code" hidden>
+        <label class="row"><span>Color theme</span><select class="field" data-key="codeTheme" id="themes"></select></label>
+        <div id="swatch" aria-hidden="true" class="mt-1 mb-2 overflow-hidden rounded-[9px] px-3 py-2.5 font-mono text-xs leading-[1.7] whitespace-pre empty:hidden"></div>
+        <div class="row"><label for="codeFont">Code font</label>
+          <div class="relative w-[178px]"><input type="text" id="codeFont" class="field w-full pr-7 text-ellipsis" data-key="codeFont" placeholder="System monospace" spellcheck="false" autocomplete="off" /></div></div>
+        <p class="status" id="codeFont-status" role="status"></p>
+        <label class="range"><span>Code size</span><output></output><input type="range" step="1" data-key="codeSize" data-unit="px" /></label>
+        <hr class="my-2.5 border-line" />
+        <label class="row"><span>Wrap long lines</span><input type="checkbox" role="switch" class="switch" data-key="codeWrap" /></label>
+        <label class="row"><span>Line numbers</span><input type="checkbox" role="switch" class="switch" data-key="lineNumbers" /></label>
+        <label class="row"><span>Font ligatures</span><input type="checkbox" role="switch" class="switch" data-key="ligatures" /></label>
+      </section>
+
+      <section role="tabpanel" id="claude" aria-labelledby="tab-claude" hidden>
+        <p class="mb-2.5 text-[12.5px] text-dim">Paste this once into your preferences in claude.ai settings, and Claude will format every reply this way.</p>
+        <textarea data-key="instructions" dir="auto" rows="13" spellcheck="false" aria-label="Instructions for Claude" class="block w-full resize-y rounded-[7px] border border-line bg-surface p-2.5 text-xs leading-[1.55]"></textarea>
+        <div class="my-2 flex gap-1.5">
+          <button id="copy" class="btn border-accent bg-accent font-semibold text-on-accent">Copy</button>
+          <button id="insert" class="btn">Insert in chat</button>
+          <button id="restore" class="btn">Restore default</button>
+        </div>
+        <p class="status" id="action-status" role="status"></p>
+        <hr class="my-2.5 border-line" />
+        <label class="row"><span>Insert into every new chat<small class="block text-[11.5px] text-dim">Not needed if you saved it in settings.</small></span><input type="checkbox" role="switch" class="switch" data-key="autoInsert" /></label>
+      </section>
+    </main>
+
+    <footer class="border-t border-line px-4 py-[9px] text-[11.5px] text-dim"><button id="reset" class="cursor-pointer underline">Reset all settings</button></footer>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

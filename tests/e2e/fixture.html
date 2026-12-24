@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-mode="light" data-theme="claude">
+<head><meta charset="utf-8"><title>Fixture</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/20px system-ui;display:flex;height:100vh;color:#1f1f1e;background:#fff}
+html[data-mode=dark] body{background:#262624;color:#eee}
+aside{flex:0 0 auto;width:220px;background:#8881;padding:16px}
+main{flex:1;display:flex;flex-direction:column;overflow:auto}
+header{padding:14px 20px;border-bottom:1px solid #8883}
+.row{max-width:768px;width:100%;margin:0 auto;padding:12px 16px}article{max-width:768px}
+.standard-markdown{display:flex;flex-direction:column;font-size:15px;line-height:21px}
+.standard-markdown>p{padding-inline:4px 56px}table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:8px 0;border-bottom:1px solid #8883}
+.box{position:relative;border:1px solid #8883;border-radius:12px}.lang{padding:12px 14px 0;font-size:12px}.scroll{overflow-x:auto}pre{margin:0;padding:14px;font:14px/22.75px monospace}
+.float{position:absolute;right:8px;top:8px}
+.bubble{background:#8882;border-radius:12px;padding:12px;margin-inline-start:auto;width:fit-content}
+.dock{padding-inline:calc((100% - 768px)/2);margin-top:auto;padding-block:12px}fieldset{border:1px solid #8885;border-radius:16px;padding:14px;margin:0}button{border:0;background:none;color:inherit;font:12px system-ui;opacity:.7}nav p{margin:0 0 14px;opacity:.75}blockquote{margin:0;padding-inline:14px;border-left:3px solid #8885}blockquote p{margin:0}[contenteditable]{outline:0;min-height:24px}[contenteditable] p{margin:0}
+</style></head>
+<body>
+<aside><nav data-testid="sidebar"><p>New chat</p><p>Projects</p><p>Kubernetes notes</p><p>برنامه‌ی سفر</p></nav></aside>
+<main data-testid="chat-column"><header data-testid="chat-header">Kubernetes notes</header>
+<div data-testid="transcript-list">
+<div class="row" data-testid="transcript-row"><article role="article"><div class="bubble"><div data-testid="user-message"><span>Prometheus و Alertmanager چطور با هم کار می‌کنند؟</span></div></div><div data-testid="user-message-actions"></div></article></div>
+<div class="row" data-testid="transcript-row"><article role="article"><div data-testid="assistant-message"><div><div class="standard-markdown">
+<p id="p1" dir="rtl">آره، درست فهمیدی. این سیستم 5 بخش دارد و گواهی هر 90 روز با TLS 1.3 تمدید می‌شود.</p>
+<ol id="list" dir="ltr"><li><strong>Trigger:</strong> آلرت، event یا زمان‌بندی</li><li><strong>Action:</strong> اسکریپت، playbook یا API call</li><li>PagerDuty Runbook</li></ol>
+<div dir="ltr" class="md-table-scroll"><table id="table"><thead><tr><th></th><th>webhook handler</th><th>controller / operator</th></tr></thead><tbody><tr><td>با چه شروع می‌شود؟</td><td>هشدار می‌رسد</td><td>مدام وضعیت کلاستر را نگاه می‌کند</td></tr><tr><td>ساختنش</td><td>ساده، مثلاً یک سرویس کوچک</td><td>Kubebuilder (Go)</td></tr></tbody></table></div>
+<blockquote id="quote"><p>The rule engine runs outside the target cluster and receives alerts by webhook.</p></blockquote>
+<div role="group" dir="ltr" class="box"><div class="float"><button>Copy</button></div><div class="lang">bash</div><div class="scroll"><pre id="bash"><code class="language-bash"><span style="display:block"><span style="color:rgb(110,118,135)"># گواهی داخل Secret</span><span>
+</span><span style="color:rgb(0,81,194)">kubectl</span><span> get secret payment-tls -o jsonpath=</span><span style="color:rgb(0,128,0)">'{.data.tls\.crt}'</span><span> | base64 -d | openssl x509 -noout -enddate -issuer -subject
+</span><span>if [ "$?" -eq 0 ]; then echo "done"; fi</span></span></code></pre></div></div>
+<div role="group" dir="ltr" class="box"><div class="lang">promql</div><div class="scroll"><pre id="promql"><code class="language-promql">probe_ssl_earliest_cert_expiry - time() &lt; 14 * 86400</code></pre></div></div>
+</div></div></div><div data-testid="message-actions" style="display:flex"><button data-testid="action-bar-copy">Copy</button><button data-testid="action-bar-retry">Retry</button><span style="width:90px"></span></div></article></div>
+</div>
+<div class="dock"><form onsubmit="return false"><fieldset><div><div data-testid="chat-input" class="tiptap ProseMirror" contenteditable="true"><p><br></p></div></div></fieldset></form></div>
+</main></body></html>

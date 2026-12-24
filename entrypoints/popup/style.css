@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: system-ui, sans-serif;
+  --font-mono: ui-monospace, Menlo, monospace;
+  --color-surface: light-dark(#fcfcfb, #1d1d1c);
+  --color-panel: light-dark(#f1f1ee, #2a2a28);
+  --color-ink: light-dark(#22221f, #eeeeea);
+  --color-dim: light-dark(#66665f, #a6a69e);
+  --color-line: light-dark(#deded8, #3b3b38);
+  --color-off: light-dark(#b9b9b2, #55554f);
+  --color-accent: light-dark(#0f766e, #2dd4bf);
+  --color-on-accent: light-dark(#ffffff, #06201d);
+  --color-danger: light-dark(#b42318, #ff9b8f);
+  --shadow-menu: 0 8px 24px #0003;
+}
+
+@layer base {
+  :root { color-scheme: light dark; }
+  :is(button, input, select, textarea):focus-visible { @apply outline-2 outline-offset-2 outline-accent; }
+}
+
+/* Only what repeats many times in the markup, or needs pseudo-elements. */
+@layer components {
+  .row { @apply flex min-h-9 items-center justify-between gap-3; }
+  .field { @apply h-[30px] w-[178px] rounded-[7px] border border-line bg-surface px-2 text-ink; }
+  .menu { @apply rounded-[9px] border border-line bg-surface p-1 text-ink shadow-menu; }
+  .option { @apply flex cursor-pointer justify-between rounded-md px-2 py-[5px] wrap-anywhere hover:bg-panel; }
+  .option[aria-selected='true'] { @apply font-semibold; }
+  .option[aria-selected='true']::after { @apply text-accent; content: '\2713' / ''; }
+  .status { @apply mb-1.5 text-[11.5px] text-dim data-error:text-danger; }
+  .btn { @apply cursor-pointer rounded-[7px] border border-line bg-surface px-[11px] py-1.5; }
+
+  .switch {
+    @apply relative h-5 w-[34px] shrink-0 cursor-pointer appearance-none rounded-full bg-off transition-colors checked:bg-accent motion-reduce:transition-none;
+    @apply before:absolute before:top-0.5 before:left-0.5 before:size-4 before:rounded-full before:bg-white before:transition-transform checked:before:translate-x-3.5 motion-reduce:before:transition-none;
+  }
+
+  .range { @apply grid grid-cols-[1fr_auto] py-[5px]; }
+  .range output { @apply text-dim tabular-nums; }
+  .range input { @apply col-span-full mt-[5px] w-full accent-accent; }
+
+  /* Chrome 135+ lets a native select be styled like the font list; older
+     versions simply keep the system menu. */
+  @supports (appearance: base-select) {
+    select.field, select.field::picker(select) { appearance: base-select; }
+    select.field { @apply flex items-center; }
+    select.field::picker-icon { @apply size-1.5 self-center border-dim; content: ''; box-sizing: border-box; margin: -3px 3px 0 auto; border-style: solid; border-width: 0 1.5px 1.5px 0; rotate: 45deg; }
+    select.field::picker(select) { @apply mt-1 rounded-[9px] border border-line bg-surface p-1 text-ink shadow-menu; min-width: anchor-size(width); position-try-order: normal; }
+    select.field option { @apply flex cursor-pointer justify-between rounded-md px-2 py-[5px] hover:bg-panel; }
+    select.field option:focus-visible { @apply bg-panel outline-none; }
+    select.field option:checked { @apply font-semibold; }
+    select.field option::checkmark { @apply text-accent; order: 1; content: '\2713' / ''; }
+  }
+}
