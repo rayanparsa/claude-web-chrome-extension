@@ -2,7 +2,17 @@
 
 A Chrome extension that makes claude.ai comfortable to read in Persian. "Rast" (راست) means both "right" and "correct".
 
-## Install locally
+## Download
+
+[**Download the latest build**](https://github.com/rayanparsa/claude-web-chrome-extension/releases/download/latest-main/rast-for-claude.zip), made automatically from `main`.
+
+1. Unzip it into a folder you will keep.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Choose **Load unpacked** and select that folder. Do not drop the zip itself: Chrome would run a copy you cannot update.
+
+To update, replace the folder's contents with a newer build and click the reload icon on the Rast card.
+
+## Build it yourself
 
 ```sh
 pnpm install

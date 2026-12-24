@@ -1,0 +1,65 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      # Uses the Chrome that is preinstalled on the runner.
+      - run: pnpm test:e2e
+      - run: pnpm zip
+      - run: mv .output/*-chrome.zip rast-for-claude.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: rast-for-claude
+          path: rast-for-claude.zip
+          if-no-files-found: error
+
+  # Keeps one rolling release, so the download link never changes.
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: latest-main
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: rast-for-claude
+      - name: Update the release
+        run: |
+          notes="Built from commit $GITHUB_SHA. Unzip it, then load the folder in chrome://extensions."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh api -X PATCH "repos/$GH_REPO/git/refs/tags/$TAG" -f sha="$GITHUB_SHA" -F force=true >/dev/null
+            gh release upload "$TAG" rast-for-claude.zip --clobber
+            gh release edit "$TAG" --notes "$notes"
+          else
+            gh release create "$TAG" rast-for-claude.zip --target "$GITHUB_SHA" --prerelease --title "Latest build from main" --notes "$notes"
+          fi
