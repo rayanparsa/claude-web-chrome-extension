@@ -13,7 +13,8 @@
     "test": "vitest run",
     "test:e2e": "wxt build && playwright test",
     "assets": "node scripts/render-assets.mjs && node scripts/store-images.mjs",
-    "check": "pnpm typecheck && pnpm test && pnpm test:e2e"
+    "check": "pnpm typecheck && pnpm test && pnpm test:e2e",
+    "demo": "wxt build && node scripts/demo.mjs"
   },
   "dependencies": {
     "highlight.js": "^11.13.0",

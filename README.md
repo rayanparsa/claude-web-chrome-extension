@@ -2,10 +2,9 @@
 
 A Chrome extension that makes claude.ai comfortable to read in Persian. "Rast" (راست) means both "right" and "correct".
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="store/preview/dark.png" />
-  <img src="store/preview/light.png" alt="A Persian chat with Rast: the text, list and table read right to left, while the English quote and the code stay left to right" />
-</picture>
+![Demo: a Persian chat before and after Rast, then changing the font, the code theme, focus mode and dark mode](store/demo.gif)
+
+<sub>Recorded on the project's test page, not on a real conversation.</sub>
 
 <img src="store/settings-1280x800.png" alt="Rast settings: the Reading, Code and Instructions tabs" />
 
@@ -38,6 +37,7 @@ Shortcuts: `Alt+Shift+F` for focus mode, `Alt+Shift+R` to turn Rast on or off. C
 | `pnpm check` | Types, unit tests and browser tests (uses installed Chrome with a temporary profile) |
 | `pnpm zip` | Package for the Chrome Web Store |
 | `pnpm assets` | Render icons and store images again |
+| `pnpm demo` | Record `store/demo.gif` again (needs ffmpeg) |
 
 ## How it works
 
